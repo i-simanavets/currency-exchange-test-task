@@ -1,0 +1,133 @@
+spring:
+  application:
+    name: currency-exchange-service
+  
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/currency_exchange}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+  
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+  
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+  
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST:localhost}
+      port: ${SPRING_REDIS_PORT:6379}
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  
+  security:
+    user:
+      name: admin
+      password: admin
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:mySecretKeyForJWTTokenGenerationThatShouldBeVeryLongAndSecure123456789}
+  expiration: ${JWT_EXPIRATION:86400000} # 24 hours in milliseconds
+
+# External API Configuration
+exchange-rate-providers:
+  fixer:
+    api-key: ${FIXER_API_KEY:your_fixer_api_key_here}
+    base-url: https://api.fixer.io
+    enabled: true
+  
+  exchangerates:
+    api-key: ${EXCHANGERATES_API_KEY:your_exchangerates_api_key_here}
+    base-url: https://api.exchangeratesapi.io
+    enabled: true
+  
+  mock-provider-1:
+    base-url: ${MOCK_PROVIDER_1_URL:http://localhost:8081}
+    enabled: true
+  
+  mock-provider-2:
+    base-url: ${MOCK_PROVIDER_2_URL:http://localhost:8082}
+    enabled: true
+
+# Feign Configuration
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 10000
+        loggerLevel: basic
+  
+  compression:
+    request:
+      enabled: true
+    response:
+      enabled: true
+
+# Cache Configuration
+cache:
+  rates:
+    ttl: 7200 # 2 hours in seconds
+
+# Scheduler Configuration
+scheduler:
+  exchange-rates:
+    cron: "0 0 * * * *" # Every hour at the beginning of the hour
+    enabled: true
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.gravityguild.currencyexchange: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    feign: DEBUG
+
+# API Documentation
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+  show-actuator: true
+
+# Server
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+    include-exception: false

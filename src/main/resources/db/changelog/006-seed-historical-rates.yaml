@@ -1,0 +1,65 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-seed-historical-rates
+      author: gravityguild
+      changes:
+        # Seed historical rates for the last 48 hours
+        # USD to EUR rates
+        - sql:
+            sql: >
+              INSERT INTO exchange_rates (base_currency, target_currency, rate, timestamp, provider)
+              VALUES
+              ('USD', 'EUR', 0.920000, NOW() - INTERVAL '48 hours', 'seed'),
+              ('USD', 'EUR', 0.918000, NOW() - INTERVAL '42 hours', 'seed'),
+              ('USD', 'EUR', 0.919000, NOW() - INTERVAL '36 hours', 'seed'),
+              ('USD', 'EUR', 0.917000, NOW() - INTERVAL '30 hours', 'seed'),
+              ('USD', 'EUR', 0.916000, NOW() - INTERVAL '24 hours', 'seed'),
+              ('USD', 'EUR', 0.915000, NOW() - INTERVAL '18 hours', 'seed'),
+              ('USD', 'EUR', 0.914000, NOW() - INTERVAL '12 hours', 'seed'),
+              ('USD', 'EUR', 0.913000, NOW() - INTERVAL '6 hours', 'seed'),
+              ('USD', 'EUR', 0.912000, NOW() - INTERVAL '1 hour', 'seed');
+
+        # USD to GBP rates
+        - sql:
+            sql: >
+              INSERT INTO exchange_rates (base_currency, target_currency, rate, timestamp, provider)
+              VALUES
+              ('USD', 'GBP', 0.790000, NOW() - INTERVAL '48 hours', 'seed'),
+              ('USD', 'GBP', 0.788000, NOW() - INTERVAL '42 hours', 'seed'),
+              ('USD', 'GBP', 0.789000, NOW() - INTERVAL '36 hours', 'seed'),
+              ('USD', 'GBP', 0.787000, NOW() - INTERVAL '30 hours', 'seed'),
+              ('USD', 'GBP', 0.786000, NOW() - INTERVAL '24 hours', 'seed'),
+              ('USD', 'GBP', 0.785000, NOW() - INTERVAL '18 hours', 'seed'),
+              ('USD', 'GBP', 0.784000, NOW() - INTERVAL '12 hours', 'seed'),
+              ('USD', 'GBP', 0.783000, NOW() - INTERVAL '6 hours', 'seed'),
+              ('USD', 'GBP', 0.782000, NOW() - INTERVAL '1 hour', 'seed');
+
+        # EUR to USD rates
+        - sql:
+            sql: >
+              INSERT INTO exchange_rates (base_currency, target_currency, rate, timestamp, provider)
+              VALUES
+              ('EUR', 'USD', 1.087000, NOW() - INTERVAL '48 hours', 'seed'),
+              ('EUR', 'USD', 1.089000, NOW() - INTERVAL '42 hours', 'seed'),
+              ('EUR', 'USD', 1.088000, NOW() - INTERVAL '36 hours', 'seed'),
+              ('EUR', 'USD', 1.090000, NOW() - INTERVAL '30 hours', 'seed'),
+              ('EUR', 'USD', 1.092000, NOW() - INTERVAL '24 hours', 'seed'),
+              ('EUR', 'USD', 1.093000, NOW() - INTERVAL '18 hours', 'seed'),
+              ('EUR', 'USD', 1.094000, NOW() - INTERVAL '12 hours', 'seed'),
+              ('EUR', 'USD', 1.095000, NOW() - INTERVAL '6 hours', 'seed'),
+              ('EUR', 'USD', 1.096000, NOW() - INTERVAL '1 hour', 'seed');
+
+        # USD to JPY rates
+        - sql:
+            sql: >
+              INSERT INTO exchange_rates (base_currency, target_currency, rate, timestamp, provider)
+              VALUES
+              ('USD', 'JPY', 149.500000, NOW() - INTERVAL '48 hours', 'seed'),
+              ('USD', 'JPY', 149.300000, NOW() - INTERVAL '42 hours', 'seed'),
+              ('USD', 'JPY', 149.400000, NOW() - INTERVAL '36 hours', 'seed'),
+              ('USD', 'JPY', 149.200000, NOW() - INTERVAL '30 hours', 'seed'),
+              ('USD', 'JPY', 149.100000, NOW() - INTERVAL '24 hours', 'seed'),
+              ('USD', 'JPY', 149.000000, NOW() - INTERVAL '18 hours', 'seed'),
+              ('USD', 'JPY', 148.900000, NOW() - INTERVAL '12 hours', 'seed'),
+              ('USD', 'JPY', 148.800000, NOW() - INTERVAL '6 hours', 'seed'),
+              ('USD', 'JPY', 148.700000, NOW() - INTERVAL '1 hour', 'seed');

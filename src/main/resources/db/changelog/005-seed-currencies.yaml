@@ -1,0 +1,69 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-seed-currencies
+      author: gravityguild
+      changes:
+        - insert:
+            tableName: currencies
+            columns:
+              - column:
+                  name: code
+                  value: USD
+              - column:
+                  name: name
+                  value: US Dollar
+              - column:
+                  name: symbol
+                  value: $
+
+        - insert:
+            tableName: currencies
+            columns:
+              - column:
+                  name: code
+                  value: EUR
+              - column:
+                  name: name
+                  value: Euro
+              - column:
+                  name: symbol
+                  value: €
+
+        - insert:
+            tableName: currencies
+            columns:
+              - column:
+                  name: code
+                  value: GBP
+              - column:
+                  name: name
+                  value: British Pound Sterling
+              - column:
+                  name: symbol
+                  value: £
+
+        - insert:
+            tableName: currencies
+            columns:
+              - column:
+                  name: code
+                  value: JPY
+              - column:
+                  name: name
+                  value: Japanese Yen
+              - column:
+                  name: symbol
+                  value: ¥
+
+        - insert:
+            tableName: currencies
+            columns:
+              - column:
+                  name: code
+                  value: CHF
+              - column:
+                  name: name
+                  value: Swiss Franc
+              - column:
+                  name: symbol
+                  value: CHF

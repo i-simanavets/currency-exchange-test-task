@@ -1,0 +1,45 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-indexes
+      author: gravityguild
+      changes:
+        - createIndex:
+            indexName: idx_base_target_timestamp
+            tableName: exchange_rates
+            columns:
+              - column:
+                  name: base_currency
+              - column:
+                  name: target_currency
+              - column:
+                  name: timestamp
+                  descending: true
+
+        - createIndex:
+            indexName: idx_timestamp
+            tableName: exchange_rates
+            columns:
+              - column:
+                  name: timestamp
+                  descending: true
+
+        - createIndex:
+            indexName: idx_username
+            tableName: users
+            columns:
+              - column:
+                  name: username
+
+        - createIndex:
+            indexName: idx_email
+            tableName: users
+            columns:
+              - column:
+                  name: email
+
+        - createIndex:
+            indexName: idx_currency_code
+            tableName: currencies
+            columns:
+              - column:
+                  name: code

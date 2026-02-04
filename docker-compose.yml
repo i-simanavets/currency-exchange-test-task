@@ -1,0 +1,102 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: currency-exchange-postgres
+    environment:
+      POSTGRES_DB: currency_exchange
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - currency-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    container_name: currency-exchange-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - currency-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mock-provider-1:
+    build:
+      context: ./docker/mock-provider-1
+      dockerfile: Dockerfile
+    container_name: mock-provider-1
+    ports:
+      - "8081:8081"
+    networks:
+      - currency-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mock-provider-2:
+    build:
+      context: ./docker/mock-provider-2
+      dockerfile: Dockerfile
+    container_name: mock-provider-2
+    ports:
+      - "8082:8082"
+    networks:
+      - currency-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  currency-exchange-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: currency-exchange-app
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/currency_exchange
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      JWT_SECRET: mySecretKeyForJWTTokenGenerationThatShouldBeVeryLongAndSecure123456789
+      JWT_EXPIRATION: 86400000
+      FIXER_API_KEY: your_fixer_api_key_here
+      EXCHANGERATES_API_KEY: your_exchangerates_api_key_here
+      MOCK_PROVIDER_1_URL: http://mock-provider-1:8081
+      MOCK_PROVIDER_2_URL: http://mock-provider-2:8082
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mock-provider-1:
+        condition: service_healthy
+      mock-provider-2:
+        condition: service_healthy
+    networks:
+      - currency-network
+
+networks:
+  currency-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
